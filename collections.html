@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ERP Collections</title><style>*{box-sizing:border-box}
+:root{font:16px/1.55 system-ui,sans-serif;color:#132e36;background:#f4f6f2;--teal:#006b63;--line:#d7e1dd}
+body{margin:0}main,nav{width:min(1120px,92%);margin:auto}header{background:#102e35;color:white}
+nav,.row,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding:20px 0;font-size:14px}nav a{color:#d4e6e5;text-decoration:none}nav a:hover,nav [aria-current]{color:#adf3cd;text-decoration:underline;text-underline-offset:6px}
+nav a:first-child{margin-right:auto;font-weight:800;color:white;letter-spacing:1px}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.05em}
+h2{line-height:1.2;letter-spacing:-.03em}p,small,footer{color:#496166}
+.intro{padding:46px 0 22px}.label{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+a{color:var(--teal);font-weight:650}
+button,.btn,input,select,textarea{font:inherit;border:1px solid #b8cac6;border-radius:9px;padding:10px 14px;background:white;color:inherit;max-width:100%}
+button,.btn{font-size:14px;cursor:pointer;font-weight:670;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{box-shadow:0 0 0 2px #62cbbb}
+.primary{background:var(--teal);border-color:var(--teal);color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article,.panel,.metric{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+article{padding:30px}article p{margin:15px 0 25px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:24px;padding:70px 0}
+.hero h1{font-size:clamp(48px,6.4vw,82px)}.hero p{max-width:560px;font-size:18px;margin-bottom:26px}
+.hero svg{width:100%;display:block}.hero h2{font-size:clamp(23px,3vw,34px);color:var(--teal);margin-bottom:20px}
+.icon{display:inline-grid;place-items:center;background:#d7f4e9;color:#00635d;padding:9px;border-radius:12px;margin-bottom:25px}
+article:nth-child(2) .icon{background:#ffebcf;color:#915011}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.metric{padding:20px;border-top:4px solid var(--teal)}.metric:nth-child(3){border-top-color:#df9142}.metric strong{display:block;font-size:36px;line-height:1.2}
+.tools{padding:16px;justify-content:flex-start}.tools input{flex:1;min-width:160px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th,td{padding:16px;border-top:1px solid var(--line);white-space:nowrap}td:nth-child(2){white-space:normal;min-width:190px;overflow-wrap:anywhere}th{background:#eef3f1;color:#405d61;font-size:13px}
+.pill{padding:5px 10px;border-radius:20px;background:#e6f0fe;color:#214c87;font-weight:650;font-size:13px}.s1{background:#ffefd7;color:#884100}.s2{background:#d7f4ea;color:#09584e}
+footer{margin:30px 0 44px;font-size:14px}dialog{border:0;border-radius:16px;padding:26px;width:min(480px,94%);color:inherit}dialog::backdrop{background:#102e3599}
+label{display:block;font-weight:650;font-size:14px;margin-bottom:12px}label>*{display:block;width:100%;margin-top:4px;font-weight:400}
+textarea{resize:vertical}#message{font-size:14px;color:var(--teal);margin:10px 0}button:focus-visible,a:focus-visible{outline:3px solid #db811c}
+@media(max-width:720px){.grid,.hero{grid-template-columns:1fr}.hero{padding:36px 0}.hero svg{max-width:360px;margin:auto}.metrics{grid-template-columns:1fr 1fr}.metric{padding:12px}.tools>*{flex:auto}nav{gap:12px;font-size:13px}article{padding:20px}.intro{padding:28px 0 16px}th,td{padding:11px}}
+</style><body><main><div class="intro"><p class="label">ERP / Fictional records • 2026</p><h1>Fee collections</h1></div><div class="tools"><label>Month <select id="month"><option>All months</option><option selected>November</option><option>December</option></select></label><label>Location <select id="place"><option>All locations</option><option>North</option><option>East</option><option>Central</option></select></label><button class="primary" id="exporter">Export CSV</button></div><h2 id="summary" aria-live="polite"></h2><div style="overflow:auto"><table><thead><tr><th>Month</th><th>Location</th><th>Billed</th><th>Paid</th><th>Outstanding</th></tr></thead><tbody></tbody></table></div></main><script>
+const data=[['November','North',50000,48000],['November','East',63000,62000],['November','Central',45000,45000],['December','North',55000,39500],['December','East',60000,52700],['December','Central',42000,33900]];
+const [m,l]=document.querySelectorAll('select'),money=n=>'₹'+n.toLocaleString('en-IN');let rows;
+function show(){rows=data.filter(a=>(!m.selectedIndex||a[0]===m.value)&&(!l.selectedIndex||a[1]===l.value)).map(a=>[...a,a[2]-a[3]]);
+const total=i=>money(rows.reduce((n,a)=>n+a[i],0));
+document.querySelector('#summary').textContent=total(3)+' collected · '+total(4)+' outstanding';
+document.querySelector('tbody').innerHTML=rows.map(a=>'<tr>'+a.map((v,i)=>'<td>'+(i<2?v:money(v))+'</td>').join('')+'</tr>').join('')}
+m.onchange=l.onchange=show;show();
+document.querySelector('#exporter').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['Month,Location,Billed INR,Paid INR,Outstanding INR',...rows.map(x=>x.join(','))].join('\r\n')],{type:'text/csv'}));a.download='collections.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+</script></body></html>
