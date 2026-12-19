@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Asset Manager | A. Prithivi Raj</title><link rel="stylesheet" href="style.css">
+<body data-mode="assets"><header><nav><a href="index.html">PR / IT</a><a href="index.html">Portfolio</a><a href="helpdesk.html">Helpdesk</a><a href="assets.html" aria-current="page">Assets</a></nav></header>
+<main><div class="intro row"><div><p class="label">Interactive demo · Sample data</p><h1>IT Asset Manager</h1></div><button id="new" class="primary">+ New asset</button></div>
+<div class="metrics" id="metrics"></div>
+<section class="panel" aria-label="IT Asset Manager register"><div class="tools">
+<input id="query" type="search" placeholder="Search by ID, location or name" aria-label="Search records">
+<select id="filter" aria-label="Filter by status"><option value="">All statuses</option></select>
+<button id="export">Export CSV</button></div>
+<div class="scroll"><table><thead><tr id="headers"></tr></thead><tbody id="list"></tbody></table></div></section>
+<div class="row"><small id="count" aria-live="polite"></small><div id="message" role="status"></div></div>
+<footer><span>Changes stay in this browser. Use fictional data only.</span><button id="reset">Reset demo</button></footer></main>
+<dialog id="editor" aria-labelledby="heading"><form id="form">
+<h2 id="heading">Edit</h2>
+<label>Device *<input id="f1" required maxlength="80"></label>
+<label>Type<select id="f2"></select></label>
+<label>Location *<input id="f3" required maxlength="40"></label>
+<label>Assigned to<input id="f4" maxlength="40"></label>
+<label>Status<select id="f5"></select></label>
+<label>Notes<textarea id="f6" rows="3" maxlength="600"></textarea></label>
+<p id="warning" role="alert"></p><div class="row"><button id="cancel" type="button">Cancel</button><button class="primary">Save asset</button></div></form></dialog>
+<script src="app.js"></script></body></html>
