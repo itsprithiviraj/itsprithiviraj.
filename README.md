@@ -4,9 +4,9 @@ Three browser projects built with HTML, CSS and JavaScript. No account, database
 
 | Project | Try it | Source |
 | --- | --- | --- |
-| [Personal portfolio](https://itsprithiviraj.github.io/) | Read about my work and open the demos. | [index.html](index.html) |
-| [IT Helpdesk](https://itsprithiviraj.github.io/helpdesk.html) | Open T-101, assign a technician, describe the fix and set the status to Resolved. | [helpdesk.html](helpdesk.html) |
-| [IT Asset Manager](https://itsprithiviraj.github.io/assets.html) | Find A-103, enter a fictional assignee and change the status to Assigned. | [assets.html](assets.html) |
+| [Personal portfolio](https://itsprithiviraj.github.io/itsprithiviraj./) | Read about my work and open the demos. | [index.html](index.html) |
+| [IT Support](https://itsprithiviraj.github.io/itsprithiviraj./helpdesk.html) | Open T-101, assign a technician, describe the fix and set the status to Resolved. | [helpdesk.html](helpdesk.html) |
+| [IT Asset Manager](https://itsprithiviraj.github.io/itsprithiviraj./assets.html) | Find A-103, enter a fictional assignee and change the status to Assigned. | [assets.html](assets.html) |
 
 ## Run locally
 
